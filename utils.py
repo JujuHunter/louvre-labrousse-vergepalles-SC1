@@ -11,3 +11,18 @@ def charger_fichier(nom):
 
 test = charger_fichier("employes")
 print(test[1])
+
+def ecrire_json(donnees, nom):
+    f = open(chemin(nom),"w", encoding="utf-8")
+    json.dump(donnees, f, ensure_ascii=False, indent=4)
+    f.close()
+
+def noter_au_journal(message):
+    f = open("data/journal_enquete.txt","a", encoding="utf-8")
+    f.write(message)
+    f.close()
+
+def remplacer_rapport(contenu):
+    f = open("data/rapport_final.txt","w", encoding="utf-8")
+    f.write(contenu)
+    f.close()
