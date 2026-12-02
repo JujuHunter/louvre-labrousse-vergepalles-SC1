@@ -17,3 +17,12 @@ def ecrire_json(donnees, nom):
     json.dump(donnees, f, ensure_ascii=False, indent=4)
     f.close()
 
+def noter_au_journal(message):
+    f = open("data/journal_enquete.txt","a", encoding="utf-8")
+    f.write(message)
+    f.close()
+
+def remplacer_rapport(contenu):
+    f = open("data/rapport_final.txt","w", encoding="utf-8")
+    f.write(contenu)
+    f.close()
