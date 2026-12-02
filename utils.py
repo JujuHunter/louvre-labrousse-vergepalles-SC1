@@ -11,3 +11,9 @@ def charger_fichier(nom):
 
 test = charger_fichier("employes")
 print(test[1])
+
+def ecrire_json(donnees, nom):
+    f = open(chemin(nom),"w", encoding="utf-8")
+    json.dump(donnees, f, ensure_ascii=False, indent=4)
+    f.close()
+
