@@ -13,3 +13,8 @@ def verifier():
 
     else:
         return False
+
+def charger():
+    chemin = "data/sauvegarde.json"
+    f = charger_fichier(chemin)
+    return (f["detective"],f["contexte"],f["verite"])
