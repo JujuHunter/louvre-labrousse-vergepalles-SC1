@@ -26,3 +26,17 @@ def remplacer_rapport(contenu):
     f = open("data/rapport_final.txt","w", encoding="utf-8")
     f.write(contenu)
     f.close()
+
+def trier(scores):
+    liste = []
+    temp = ("",0)
+    for score in scores:
+        liste.append((score,scores[score]))
+    for i in range(len(liste)):
+        for j in range(i+1,len(liste)):
+            if liste[j][1] < liste[i][1]:
+                temp = liste[i]
+                liste[i] = liste[j]
+                liste[j] = temp
+
+    return liste
