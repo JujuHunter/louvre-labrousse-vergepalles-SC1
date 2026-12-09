@@ -2,6 +2,8 @@ import random
 from personnages import VISITEURS
 from personnages import EMPLOYES
 from personnages import CODES
+from utils import ecrire_json
+import time
 
 def entrer():
     input("Appuyez sur Entrée pour continuer...")
@@ -31,7 +33,19 @@ def _generer_partie():
     verite["innocente"] = innocente
     verite["scores_de_base"] = scores_de_base
     verite["vol_au_depart"] = 0
+    ecrire_json(verite,"verite_partie")
     return verite
 
-
-
+def _afficher_etat(detective,verite):
+    print("Bon retour parmi nous, {}".format(detective["nom"]))
+    time.sleep(0.7)
+    print("\n")
+    print("--- État de l'enquête — Chapitre {} ---".format(detective["chapitre"]))
+    time.sleep(1)
+    print("\n")
+    print("Score du détective : {}".format(detective["score"]))
+    time.sleep(0.7)
+    print("Suspects identifiés ({}/7) : {}".format(len(detective["suspects_identifies"]),detective["suspects_identifies"]))
+    time.sleep(0.7)
+    print("Indices trouvés ({}/7) :{}".format(len(detective["indices_trouves"]),detective["indices_trouves"]))
+    time.sleep(0.7)
