@@ -49,3 +49,24 @@ def _afficher_etat(detective,verite):
     time.sleep(0.7)
     print("Indices trouvés ({}/7) :{}".format(len(detective["indices_trouves"]),detective["indices_trouves"]))
     time.sleep(0.7)
+
+def repondre(question):
+    reponse = ""
+    if "bonjour" in question:
+        reponse == "Bonjour !"
+    if "bonsoir" in question:
+        reponse == "Bonsoir !"
+    if "ca va" in question:
+        reponse == reponse + " ça va et toi ?"
+    if "oui" in question:
+        reponse == reponse + "oui!!!!"
+    if "non" in question:
+        reponse == reponse + "non!!!!"
+    if "ou" in question:
+        reponse = reponse + " hmmm... ça ou bien ça... je ne sais pas vraiment"
+    if reponse == "":
+        reponse = "Je ne sais pas vraiment... demande à Claude"
+
+
+while 2==2:
+    print(repondre(input("Pose une question a Gemini -->")))
