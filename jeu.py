@@ -3,6 +3,9 @@ from personnages import VISITEURS
 from personnages import EMPLOYES
 from personnages import CODES
 from utils import ecrire_json
+from utils import noter_au_journal
+from sauvegarde import verifier
+from sauvegarde import charger
 import time
 
 def entrer():
@@ -50,23 +53,59 @@ def _afficher_etat(detective,verite):
     print("Indices trouvés ({}/7) :{}".format(len(detective["indices_trouves"]),detective["indices_trouves"]))
     time.sleep(0.7)
 
-def repondre(question):
-    reponse = ""
-    if "bonjour" in question:
-        reponse == "Bonjour !"
-    if "bonsoir" in question:
-        reponse == "Bonsoir !"
-    if "ca va" in question:
-        reponse == reponse + " ça va et toi ?"
-    if "oui" in question:
-        reponse == reponse + "oui!!!!"
-    if "non" in question:
-        reponse == reponse + "non!!!!"
-    if "ou" in question:
-        reponse = reponse + " hmmm... ça ou bien ça... je ne sais pas vraiment"
-    if reponse == "":
-        reponse = "Je ne sais pas vraiment... demande à Claude"
+def _chapitre1(detective,contexte,verite):
+    print("==============================================================")
+    print("CHAPITRE 1 - LA DÉCOUVERTE DU VOL")
+    print("==============================================================")
+    time.sleep(2)
+    print("")
+    print("Paris, 8 h 05. Une nuit froide de mars vient de s'achever.")
+    time.sleep(2)
+    print("Le téléphone sonne : le directeur du musée du Louvre est au bout du fil.")
+    time.sleep(2)
+    print("")
+    print("« Détective Warne, il faut venir immédiatement ! Cette nuit, la Galerie ")
+    time.sleep(2)
+    print("d'Apollon a été dérobée. Quatre pièces majeures ont disparu »")
+    time.sleep(3)
+    print("")
+    print("Liste des pièces disparues :")
+    time.sleep(2)
+    print("• O001 — Collier de la Reine — vitrine V12, Galerie d'Apollon — 8 500 000 €")
+    time.sleep(1.5)
+    print("• O002 — Diadème impérial — vitrine V14, Galerie d'Apollon — 6 200 000 €")
+    time.sleep(1.5)
+    print("• O003 — Broche des Bourbon — vitrine V16, Galerie d'Apollon — 3 100 000 €")
+    time.sleep(1.5)
+    print("• O004 — Bracelet de l'Impératrice — vitrine V18, Galerie d'Apollon — 2 800 000 €")
+    time.sleep(2)
+    print("")
+    print("Valeur totale estimée : 20 600 000 €")
+    time.sleep(2)
+    print("")
+    print("Vous gagnez la Galerie d'Apollon : quatre vitrines vides, un sas d'alarme")
+    time.sleep(2)
+    print("neutralisé, et un personnel sous le choc. L'enquête commence.")
+    time.sleep(2)
+    print("")
+    print("Appuyez sur Entrée pour continuer...")
+    noter_au_journal("Quatres vitrines ont été volées au Louvre, je dois démasquer le coupable...")
+    detective["chapitre"] = 2
+
+def debuter_enquete(detective):
+    print("Recherche d'une sauvegarde...")
+    time.sleep(1)
+    if verifier():
+        print("Une sauvegarde a été trouvée !")
+        time.sleep(1)
+        if input("Reprendre ? (y/n)") == "y" :
+            detective, contexte, verite = charger()
+            nom = detective["nom"]
+        else:
+            verite = _generer_partie()
+
+    #Initialiser le "contexte de l’enquête" aucune idée de ce que ça veut dire
+    #Waaa le sujet a aucun sens je peux littéralement rien faire psq c'est pas clair
 
 
-while 2==2:
-    print(repondre(input("Pose une question a Gemini -->")))
+
