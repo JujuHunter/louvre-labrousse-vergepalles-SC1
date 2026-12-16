@@ -27,10 +27,33 @@ def enigme_logique(detective):
             detective["score"] += 10
             return(True)
         else:
-            print(f"{-i+3} tentatives restantes.")
-            print(enigme["indice"])
+            print(f"{-i+2} tentatives restantes.")
+            if i !=2:
+                print(enigme["indice"])
     detective["score"] -= 10
     return(False)
+
+def mots_cles(detective):
+    enigme = _charger_enigme("E02")
+    print(enigme["question"])
+    response = enigme["reponse"]
+    response = _normaliser(response)
+    for i in range(3):
+        guess = input(f"Tentative {i+1} ")
+        guess = _normaliser(guess)
+        if guess == response:
+            detective["score"] += 10
+            return(True)
+        else:
+            print(f"{-i+2} tentatives restantes.")
+            detective["score"] -= 2
+
+    print(enigme["reponse"])
+    return(False)
+
+
+
+
 
 
 
