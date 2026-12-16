@@ -4,6 +4,8 @@ from personnages import EMPLOYES
 from personnages import CODES
 from utils import ecrire_json
 from utils import noter_au_journal
+from sauvegarde import verifier
+from sauvegarde import charger
 import time
 
 def entrer():
@@ -89,3 +91,21 @@ def _chapitre1(detective,contexte,verite):
     print("Appuyez sur Entrée pour continuer...")
     noter_au_journal("Quatres vitrines ont été volées au Louvre, je dois démasquer le coupable...")
     detective["chapitre"] = 2
+
+def debuter_enquete(detective):
+    print("Recherche d'une sauvegarde...")
+    time.sleep(1)
+    if verifier():
+        print("Une sauvegarde a été trouvée !")
+        time.sleep(1)
+        if input("Reprendre ? (y/n)") == "y" :
+            detective, contexte, verite = charger()
+            nom = detective["nom"]
+        else:
+            verite = _generer_partie()
+
+    #Initialiser le "contexte de l’enquête" aucune idée de ce que ça veut dire
+    #Waaa le sujet a aucun sens je peux littéralement rien faire psq c'est pas clair
+
+
+
