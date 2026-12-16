@@ -51,6 +51,8 @@ def mots_cles(detective):
     print(enigme["reponse"])
     return(False)
 
+def incoherence(detective, verite):
+    enigme = _charger_enigme("E03")
 
 
 

@@ -1,5 +1,5 @@
 from utils import charger_fichier
-def _lire_personnage(nom_fichier):
+def _lire_personnages(nom_fichier):
     fichier = charger_fichier(nom_fichier)
     personnages = []
 
@@ -9,8 +9,8 @@ def _lire_personnage(nom_fichier):
     return tuple(personnages)
 
 
-VISITEURS = _lire_personnage("visiteurs")
-EMPLOYES = _lire_personnage("employes")
+VISITEURS = _lire_personnages("visiteurs")
+EMPLOYES = _lire_personnages("employes")
 
 CODES = {}
 
