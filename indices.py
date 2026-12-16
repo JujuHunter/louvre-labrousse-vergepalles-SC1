@@ -7,3 +7,7 @@ def choisir_indices(type_affaire):
         if type_affaire == "mise_en_scene":
             indices.append("I08")
     return indices
+
+def _cibles(role, verite):
+    implique = []
+    innocente = []
