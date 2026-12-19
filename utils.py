@@ -17,6 +17,7 @@ def ecrire_json(donnees, nom):
 def noter_au_journal(message):
     f = open("data/journal_enquete.txt","a", encoding="utf-8")
     f.write(message)
+    f.write("\n")
     f.close()
 
 def remplacer_rapport(contenu):

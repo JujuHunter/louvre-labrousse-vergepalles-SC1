@@ -54,7 +54,7 @@ def cartes_trouvees(detective, verite):
     for elt in detective["indices_trouves"] :
         for carte in cartes_indices:
             if carte["id"] == elt:
-                implique, innocente = _cibles(cartes_indices[elt]["role"], verite)
+                implique, innocente = _cibles(carte["role"], verite)
                 carte["implique"] = implique
                 carte["innocente"] = innocente
                 cartes_trv.append(carte)

@@ -29,7 +29,7 @@ def sauvegarder(detective,contexte,verite):
     d["contexte"] = contexte
     d["verite"] = verite
     date_heure = time.strftime("%d/%m/%Y %H:%M:%S")
-    d["date"] = date_heure
+    d["sauvegarde_le"] = date_heure
     ecrire_json(d, "sauvegarde")
 
 def effacer():
@@ -37,5 +37,5 @@ def effacer():
     d["detective"] = None
     d["contexte"] = None
     d["verite"] = None
-    d["date"] = None
+    d["sauvegarde_le"] = None
     ecrire_json(d, "sauvegarde")
