@@ -9,9 +9,6 @@ def charger_fichier(nom):
     f.close()
     return contenu
 
-test = charger_fichier("employes")
-print(test[1])
-
 def ecrire_json(donnees, nom):
     f = open(chemin(nom),"w", encoding="utf-8")
     json.dump(donnees, f, ensure_ascii=False, indent=4)
@@ -34,7 +31,7 @@ def trier(scores):
         liste.append((score,scores[score]))
     for i in range(len(liste)):
         for j in range(i+1,len(liste)):
-            if liste[j][1] < liste[i][1]:
+            if liste[j][1] > liste[i][1]:
                 temp = liste[i]
                 liste[i] = liste[j]
                 liste[j] = temp
