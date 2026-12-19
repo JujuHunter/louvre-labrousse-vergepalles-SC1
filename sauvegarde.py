@@ -6,6 +6,11 @@ from utils import ecrire_json
 def verifier():
     chemin = "data/sauvegarde.json"
     if os.path.exists(chemin):
+        f = open(chemin, "r", encoding="utf-8")
+        contenu = f.read()
+        f.close()
+        if contenu.strip() == "" or contenu.strip() == "null":
+            return False
         f = charger_fichier("sauvegarde")
         if "detective" not in f or "contexte" not in f or "verite" not in f:
             return False
@@ -13,10 +18,9 @@ def verifier():
             if f["contexte"] != None:
                 if f["verite"] != None:
                     return True
-        return False
+    return False
 
-    else:
-        return False
+
 
 def charger():
     chemin = "data/sauvegarde.json"

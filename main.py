@@ -2,7 +2,7 @@ import time
 from jeu import debuter_enquete
 
 def titre():
-    print("""
+    print(r"""
 LE MYSTÈRE DU
   _                                
  | |                               
@@ -15,7 +15,7 @@ LE MYSTÈRE DU
     time.sleep(1)
     print("--- PARIS - MARS ---")
     time.sleep(2)
-    print("Quatre bijoux majeurs ont disparus de la Galerie d'Apollon du Louvre : ")
+    print("Quatre bijoux majeurs ont disparu de la Galerie d'Apollon du Louvre : ")
     time.sleep(2)
     print("• le Collier de la Reine ")
     time.sleep(0.5)
@@ -36,7 +36,7 @@ def main():
     titre()
     nom = ""
     while nom == "":
-        nom = str(input("Entrez votre nom pour commencer l’enquête --> "))
+        nom = input("Entrez votre nom pour commencer l’enquête --> ").strip()
     detective = {
         "nom": nom,
         "chapitre": 1,

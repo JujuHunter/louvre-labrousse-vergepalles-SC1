@@ -94,8 +94,9 @@ def analyser(detective, verite):
 
 def afficher_cartes(detective, verite):
     for elt in cartes_trouvees(detective, verite):
-        print(elt)
-
+        print(elt["titre"])
+        print(elt["texte"])
+        print()
 def afficher_scores(scores):
     triee = trier(scores)
     print("--- Scores de suspicion ---")

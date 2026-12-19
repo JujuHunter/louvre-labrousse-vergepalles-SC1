@@ -175,7 +175,11 @@ def debuter_enquete(detective):
     if verifier():
         print("Une sauvegarde a été trouvée !")
         time.sleep(1)
-        if input("Reprendre ? (y/n)") == "y" :
+        yes_no= input("Reprendre ? (y/n)").strip().lower()
+        while yes_no not in ("y", "n"):
+            yes_no = input("Reprendre ? (y/n)").strip().lower()
+
+        if yes_no == "y" :
             detective, contexte, verite = charger()
             reprise = True
             _afficher_etat(detective, verite)
@@ -216,6 +220,9 @@ def _chapitre3(detective, contexte, verite):
         print(f"{personnage[0]} — {personnage[1]}  ({personnage[2]})")
 
     saisie = ""
+    print("Saisir un code pour interroger une personne.")
+    print("Saisir AIDE pour réafficher les codes.")
+    print("Saisir SUITE pour poursuivre l'enquête.")
     while saisie != "SUITE":
         saisie = input("Saisie: ").upper().strip()
         if saisie == "AIDE" :
