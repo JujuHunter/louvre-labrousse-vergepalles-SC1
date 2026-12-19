@@ -11,6 +11,8 @@ from indices import choisir_indices
 from mini_jeux import enigme_logique
 from enquete import interroger
 from mini_jeux import mots_cles
+from sauvegarde import sauvegarder
+
 import time
 
 def entrer():
@@ -166,6 +168,8 @@ def _chapitre2(detective, contexte, verite):
 
 
 def debuter_enquete(detective):
+    reprise = False
+
     print("Recherche d'une sauvegarde...")
     time.sleep(1)
     if verifier():
@@ -173,12 +177,27 @@ def debuter_enquete(detective):
         time.sleep(1)
         if input("Reprendre ? (y/n)") == "y" :
             detective, contexte, verite = charger()
-            nom = detective["nom"]
-        else:
-            verite = _generer_partie()
+            reprise = True
+            _afficher_etat(detective, verite)
 
-    #Initialiser le "contexte de l’enquête" aucune idée de ce que ça veut dire
-    #Waaa le sujet a aucun sens je peux littéralement rien faire psq c'est pas clair
+    if not reprise:
+        verite = _generer_partie()
+        contexte = {"interroges": []}
+
+    while detective["chapitre"] <= 3:
+        if detective["chapitre"] == 1:
+            _chapitre1(detective, contexte, verite)
+        elif detective["chapitre"] == 2:
+            _chapitre2(detective, contexte, verite)
+        elif detective["chapitre"] == 3:
+            _chapitre3(detective, contexte, verite)
+        sauvegarder(detective, contexte, verite)
+
+
+
+
+
+
 
 
 def _chapitre3(detective, contexte, verite):
