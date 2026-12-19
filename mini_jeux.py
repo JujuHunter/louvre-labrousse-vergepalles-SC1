@@ -35,7 +35,10 @@ def enigme_logique(detective):
 
 def mots_cles(detective):
     enigme = _charger_enigme("E02")
-    print(enigme["question"])
+    print("--- RECHERCHE DE MOTS-CLÉS ---")
+    print("Contenu du registre :")
+    print(enigme["texte"].replace(". ", ".\n"))
+    print("Quel mot-clé revient le plus souvent ?")
     response = enigme["reponse"]
     response = _normaliser(response)
     for i in range(3):
