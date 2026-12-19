@@ -7,6 +7,7 @@ from utils import noter_au_journal
 from utils import charger_fichier
 from sauvegarde import verifier
 from sauvegarde import charger
+from indices import choisir_indices
 import time
 
 def entrer():
@@ -53,9 +54,16 @@ def _afficher_etat(detective,verite):
     print("\n")
     print("Score du détective : {}".format(detective["score"]))
     time.sleep(0.7)
-    print("Suspects identifiés ({}/7) : {}".format(len(detective["suspects_identifies"]),detective["suspects_identifies"]))
+
+    suspects = []
+    for code in detective["suspects_identifies"]:
+        suspects.append(CODES[code])
+
+    print("Suspects identifiés ({}/7) : {}".format(len(detective["suspects_identifies"]),suspects))
     time.sleep(0.7)
-    print("Indices trouvés ({}/7) :{}".format(len(detective["indices_trouves"]),detective["indices_trouves"]))
+
+    total_indices = len(choisir_indices(verite["type_affaire"]))
+    print("Indices trouvés ({}/{}) :{}".format(len(detective["indices_trouves"]),detective["indices_trouves"]))
     time.sleep(0.7)
 
 def _chapitre1(detective,contexte,verite):
