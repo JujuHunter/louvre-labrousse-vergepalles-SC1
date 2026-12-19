@@ -63,7 +63,7 @@ def _afficher_etat(detective,verite):
     time.sleep(0.7)
 
     total_indices = len(choisir_indices(verite["type_affaire"]))
-    print("Indices trouvés ({}/{}) :{}".format(len(detective["indices_trouves"]),detective["indices_trouves"]))
+    print("Indices trouvés ({}/{}) :{}".format(len(detective["indices_trouves"]),total_indices,detective["indices_trouves"]))
     time.sleep(0.7)
 
 def _chapitre1(detective,contexte,verite):
