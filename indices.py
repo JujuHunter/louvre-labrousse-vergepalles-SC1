@@ -1,4 +1,6 @@
 from personnages import VISITEURS
+from personnages import CODES
+from utils import trier
 from utils import charger_fichier
 
 def choisir_indices(type_affaire):
@@ -37,12 +39,12 @@ def _cibles(role, verite):
 
     if role == "alibi_solide":
         for elt in VISITEURS:
-            if elt != verite["coupable_principal"] and elt != verite["innocente"]:
-                innocente.append(elt)
+            if elt[0] != verite["coupable_principal"] and elt[0] != verite["innocente"]:
+                innocente.append(elt[0])
 
     if role == "faux_vol":
         for elt in VISITEURS:
-            innocente.append(elt)
+            innocente.append(elt[0])
 
     return implique, innocente
 
@@ -50,32 +52,42 @@ def cartes_trouvees(detective, verite):
     cartes_trv = []
     cartes_indices = charger_fichier("indices")
     for elt in detective["indices_trouves"] :
-        carte = cartes_indices[elt]
-        implique, innocente = _cibles(cartes_indices[elt]["role"], verite)
-        carte["implique"] = implique
-        carte["innocente"] = innocente
-        cartes_trv.append(carte)
+        for carte in cartes_indices:
+            if carte["id"] == elt:
+                implique, innocente = _cibles(cartes_indices[elt]["role"], verite)
+                carte["implique"] = implique
+                carte["innocente"] = innocente
+                cartes_trv.append(carte)
 
     return cartes_trv
 
 def analyser(detective, verite):
-    scores = verite["scores_de_base"]
+    scores = {}
+    for code in verite["scores_de_base"]:
+        scores[code] = verite["scores_de_base"][code]
+
     for elt in cartes_trouvees(detective, verite):
         for personne_impliquee in elt["implique"]:
             scores[personne_impliquee] = scores[personne_impliquee]+15
         for personne_innocentee in elt["innocente"]:
             scores[personne_innocentee] = scores[personne_innocentee]-20
 
+    for score in scores:
+        if scores[score] > 100:
+            scores[score] = 100
+        if scores[score] < 0:
+            scores[score] = 0
+
     hypotheses = []
-    for personne in VISITEURS:
-        if scores[personne["code"]] >= 70:
-            hypotheses.append(personne["nom"] + " est très suspect il faut concentrer les recherches sur lui.")
+    for personne in scores:
+        if scores[personne] >= 70:
+            hypotheses.append(CODES[personne] + " est très suspect il faut concentrer les recherches sur lui.")
 
-        if (scores[personne["code"]] >= 45) and (scores[personne["code"]] < 70):
-            hypotheses.append(personne["nom"] + " est  suspect il faut l'interroger en priorité.")
+        if (scores[personne] >= 45) and (scores[personne] < 70):
+            hypotheses.append(CODES[personne] + " est  suspect il faut l'interroger en priorité.")
 
-        if scores[personne["code"]] <= 10:
-            hypotheses.append(personne["nom"] + " est quasiment innocenté, ce n'est sûrement pas lui.")
+        if scores[personne] <= 10:
+            hypotheses.append(CODES[personne] + " est quasiment innocenté, ce n'est sûrement pas lui.")
 
     detective["hypotheses"] = hypotheses
     return scores
@@ -85,16 +97,11 @@ def afficher_cartes(detective, verite):
         print(elt)
 
 def afficher_scores(scores):
-    for i in range(len(scores)):
-        max = 0
-        i = ""
-        for elt in VISITEURS:
-            if scores[elt[0]] > max:
-                max = scores[elt[0]]
-                i = elt[0]
+    triee = trier(scores)
+    print("--- Scores de suspicion ---")
 
-
-        scores[elt[0]] = 0
+    for elt in triee:
+        print(CODES[elt[0]], elt[1])
 
 
 
