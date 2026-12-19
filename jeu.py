@@ -8,6 +8,7 @@ from utils import charger_fichier
 from sauvegarde import verifier
 from sauvegarde import charger
 from indices import choisir_indices
+from mini_jeux import enigme_logique
 import time
 
 def entrer():
@@ -66,6 +67,12 @@ def _afficher_etat(detective,verite):
     print("Indices trouvés ({}/{}) :{}".format(len(detective["indices_trouves"]),total_indices,detective["indices_trouves"]))
     time.sleep(0.7)
 
+def _relever_indice(detective, code, verite):
+    indices = choisir_indices(verite["type_affaire"])
+    if code in indices:
+        if code not in detective["indices_trouves"]:
+            detective["indices_trouves"].append(code)
+
 def _chapitre1(detective,contexte,verite):
     print("==============================================================")
     print("CHAPITRE 1 - LA DÉCOUVERTE DU VOL")
@@ -77,7 +84,7 @@ def _chapitre1(detective,contexte,verite):
     print("Le téléphone sonne : le directeur du musée du Louvre est au bout du fil.")
     time.sleep(2)
     print("")
-    print("« Détective Warne, il faut venir immédiatement ! Cette nuit, la Galerie ")
+    print("« Détective {}, il faut venir immédiatement ! Cette nuit, la Galerie ".format(detective["nom"]))
     time.sleep(2)
     print("d'Apollon a été dérobée. Quatre pièces majeures ont disparu »")
     time.sleep(3)
@@ -101,9 +108,60 @@ def _chapitre1(detective,contexte,verite):
     print("neutralisé, et un personnel sous le choc. L'enquête commence.")
     time.sleep(2)
     print("")
-    print("Appuyez sur Entrée pour continuer...")
-    noter_au_journal("Quatres vitrines ont été volées au Louvre, je dois démasquer le coupable...")
+    input("Appuyez sur Entrée pour continuer...")
+    noter_au_journal("Quatre bijoux ont été volés au Louvre, je dois démasquer le coupable...")
     detective["chapitre"] = 2
+
+
+def _chapitre2(detective, contexte, verite):
+    print("==============================================================")
+    print("CHAPITRE 2 — INSPECTION DE LA SCÈNE")
+    print("==============================================================")
+    print("")
+    time.sleep(2)
+    print("La scène est bouclée, rubalises déployées.")
+    time.sleep(2)
+    print("Vous examinez les vitrines :")
+    time.sleep(1)
+    print("Les serrures V12, V14, V16 et V18 présentent des micro-rayures récentes.")
+    time.sleep(2)
+    print("Le système d'alarme a été neutralisé de 23 h 52 à 00 h 01.")
+    time.sleep(2)
+    _relever_indice(detective, "I01", verite)
+    print("[+ Indice I01 ajouté à votre dossier]")
+    print("")
+    time.sleep(1)
+    print("Seule une personne connaissant le code de maintenance a pu agir ainsi.")
+    time.sleep(2)
+    print("Le directeur vous confie les accès : « Ouvrez la salle des caméras pour")
+    time.sleep(2)
+    print("consulter les enregistrements de la nuit. »")
+    time.sleep(2)
+
+    print("")
+    print("--- ÉNIGME LOGIQUE ---")
+    print("")
+
+    reussi = enigme_logique(detective)
+
+    time.sleep(2)
+    if reussi:
+        print("La salle des caméras est ouverte.")
+    else:
+        print("Vous forcez la porte tant bien que mal...")
+    time.sleep(2)
+    print("Les images sont copiées ; leur analyse")
+    time.sleep(2)
+    print("demandera quelques heures (elle sera disponible au chapitre 4).")
+    time.sleep(2)
+
+    noter_au_journal("Chapitre 2 terminé : inspection de la scène et accès aux caméras.")
+    time.sleep(2)
+    print("")
+    input("Appuyez sur Entrée pour continuer...")
+
+    detective["chapitre"] = 3
+
 
 def debuter_enquete(detective):
     print("Recherche d'une sauvegarde...")
