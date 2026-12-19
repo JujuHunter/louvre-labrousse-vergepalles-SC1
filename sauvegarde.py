@@ -6,7 +6,9 @@ from utils import ecrire_json
 def verifier():
     chemin = "data/sauvegarde.json"
     if os.path.exists(chemin):
-        f = charger_fichier(chemin)
+        f = charger_fichier("sauvegarde")
+        if "detective" not in f or "contexte" not in f or "verite" not in f:
+            return False
         if f["detective"] != None:
             if f["contexte"] != None:
                 if f["verite"] != None:
@@ -18,7 +20,7 @@ def verifier():
 
 def charger():
     chemin = "data/sauvegarde.json"
-    f = charger_fichier(chemin)
+    f = charger_fichier("sauvegarde")
     return (f["detective"],f["contexte"],f["verite"])
 
 def sauvegarder(detective,contexte,verite):
