@@ -4,6 +4,7 @@ from personnages import EMPLOYES
 from personnages import CODES
 from utils import ecrire_json
 from utils import noter_au_journal
+from utils import charger_fichier
 from sauvegarde import verifier
 from sauvegarde import charger
 import time
@@ -30,12 +31,16 @@ def _generer_partie():
     for code in CODES:
         scores_de_base[code] = random.randint(5,30)
 
+    prix = 0
+    for objet in charger_fichier("objets_voles"):
+        prix += objet["valeur_estimee"]
+
     verite["type_affaire"] = type_affaire
     verite["coupable_principal"] = coupable_principal
     verite["complice"] = complice
     verite["innocente"] = innocente
     verite["scores_de_base"] = scores_de_base
-    verite["vol_au_depart"] = 0
+    verite["vol_au_depart"] = prix
     ecrire_json(verite,"verite_partie")
     return verite
 
