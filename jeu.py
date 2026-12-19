@@ -9,6 +9,8 @@ from sauvegarde import verifier
 from sauvegarde import charger
 from indices import choisir_indices
 from mini_jeux import enigme_logique
+from enquete import interroger
+from mini_jeux import mots_cles
 import time
 
 def entrer():
@@ -177,6 +179,49 @@ def debuter_enquete(detective):
 
     #Initialiser le "contexte de l’enquête" aucune idée de ce que ça veut dire
     #Waaa le sujet a aucun sens je peux littéralement rien faire psq c'est pas clair
+
+
+def _chapitre3(detective, contexte, verite):
+    print("==============================================================")
+    print("CHAPITRE 3 — INTERROGATOIRES")
+    print("==============================================================")
+    print("Sept visiteurs étaient présents au musée durant la nuit :")
+    print("")
+    for personnage in VISITEURS:
+        print(f"{personnage[0]} — {personnage[1]}  ({personnage[2]})")
+    print("")
+    print("Cinq employés étaient de service :")
+    print("")
+
+    for personnage in EMPLOYES:
+        print(f"{personnage[0]} — {personnage[1]}  ({personnage[2]})")
+
+    saisie = ""
+    while saisie != "SUITE":
+        saisie = input("Saisie: ").upper().strip()
+        if saisie == "AIDE" :
+            for cle in CODES:
+                print(f"{cle} : {CODES[cle]}")
+
+        elif saisie in CODES:
+            interroger(detective, saisie, verite, contexte)
+
+        elif saisie != "SUITE" :
+            print("Veuillez saisir un code valide ou entrez le mot suite")
+
+    print("")
+    print("Avant de quitter le musée, un gardien vous remet le registre de nuit retrouvé sur une clé USB dans le bureau de la sécurité.")
+    time.sleep(2)
+    print("")
+    _relever_indice(detective, "I03", verite)
+    if mots_cles(detective):
+        _relever_indice(detective, "I04", verite)
+    else:
+        print("Le registre est malheureusement inexploitable")
+    _relever_indice(detective, "I05", verite)
+    noter_au_journal("Chapitre 3 terminé — Interrogatoires effectués et registre de nuit examiné.")
+    entrer()
+    detective["chapitre"] = 4
 
 
 
