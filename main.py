@@ -1,4 +1,5 @@
 import time
+from jeu import debuter_enquete
 
 def titre():
     print("""
@@ -43,5 +44,7 @@ def main():
         "suspects_identifies": [],
         "indices_trouves": []
     }
+
+    debuter_enquete(detective)
 
 main()
