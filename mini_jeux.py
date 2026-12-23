@@ -56,6 +56,29 @@ def mots_cles(detective):
 
 def incoherence(detective, verite):
     enigme = _charger_enigme("E03")
+    for element in enigme["versions"]:
+        if element["type"] == verite["type_affaire"]:
+            print(element["question"])
+            for cle in element["choix"]:
+                print(f"{cle} : {element['choix'][cle]}")
+            for i in range(3):
+
+                guess = input(f"Tentative {i + 1} ").strip().upper()
+                while guess not in element["choix"]:
+                    guess = input(f"Tentative {i + 1} ").strip().upper()
+                if guess == element["bonne_reponse"]:
+                    detective["score"] += 10
+                    return True
+                else:
+                    print(f"{-i + 2} tentatives restantes.")
+                    detective["score"] -= 3
+            bonne_reponse = element["bonne_reponse"]
+            print(f"La bonne réponse était {bonne_reponse} : {element['choix'][bonne_reponse]}")
+
+
+            return False
+
+    return False
 
 
 
