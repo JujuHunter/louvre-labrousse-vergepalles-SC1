@@ -12,6 +12,12 @@ from mini_jeux import enigme_logique
 from enquete import interroger
 from mini_jeux import mots_cles
 from sauvegarde import sauvegarder
+from indices import afficher_cartes
+from indices import analyser
+from mini_jeux import incoherence
+from indices import afficher_scores
+
+
 
 import time
 
@@ -248,6 +254,25 @@ def _chapitre3(detective, contexte, verite):
     noter_au_journal("Chapitre 3 terminé — Interrogatoires effectués et registre de nuit examiné.")
     entrer()
     detective["chapitre"] = 4
+
+
+def _chapitre4(detective, contexte, verite):
+    print("==============================================================")
+    print("CHAPITRE 4 — ANALYSE DES INDICES")
+    print("==============================================================\n")
+    print("Le laboratoire et le service vidéo rendent leurs conclusions :")
+
+    _relever_indice(detective, "I02", verite)
+    _relever_indice(detective, "I06", verite)
+    _relever_indice(detective, "I08", verite)
+    afficher_cartes(detective, verite)
+    print("Un détail vous chiffonne dans le dossier. Examinez les incohérences.")
+    incoherence(detective, verite)
+    scores = analyser(detective, verite)
+    afficher_scores(scores)
+    noter_au_journal("Chapitre 4 terminé — Analyse des indices et calcul des scores de suspicion.")
+    entrer()
+    detective["chapitre"] = 5
 
 
 
