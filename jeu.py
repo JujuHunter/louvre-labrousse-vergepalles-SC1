@@ -16,6 +16,8 @@ from indices import afficher_cartes
 from indices import analyser
 from mini_jeux import incoherence
 from indices import afficher_scores
+from mini_jeux import horaires
+
 
 
 
@@ -274,5 +276,51 @@ def _chapitre4(detective, contexte, verite):
     entrer()
     detective["chapitre"] = 5
 
+def _chapitre5(detective, contexte, verite):
+    print("==============================================================")
+    print("CHAPITRE 5 — RECONSTITUTION CHRONOLOGIQUE")
+    print("==============================================================\n")
+    print("Les journaux techniques de la nuit sont enfin exploitables.")
+    print("Reconstituez le déroulé des faits pour comprendre la mécanique du vol.\n")
 
+    if horaires(detective):
+        _relever_indice(detective, "I07", verite)
+        _relever_indice(detective, "I09", verite)
+    afficher_cartes(detective, verite)
+    noter_au_journal("Chapitre 5 terminé — Les derniers éléments de l'enquête ont été examinés. L'heure est venue de présenter mes conclusions au procureur.")
+    entrer()
+    detective["chapitre"] = 6
+def _chapitre6(detective, contexte, verite):
+    print("==============================================================")
+    print("CHAPITRE 6 — ACCUSATION FINALE")
+    print("==============================================================\n")
+    _relever_indice(detective, "I10", verite)
+    scores = analyser(detective, verite)
+    afficher_scores(scores)
+    codes_visiteurs = []
+    for element in VISITEURS:
+        print(f"{element[0]} : {element[1]}")
+        codes_visiteurs.append(element[0])
+    print("Le procureur attend votre décision. Qui est le coupable ?")
+    guess_coupable = input("Saisissez le code du visiteur (V01 à V07) ou 'aucun' :").upper().strip()
+    while guess_coupable not in codes_visiteurs and guess_coupable != "AUCUN":
+        print("Saisissez un nom valide")
+        guess_coupable = input("Saisissez le code du visiteur (V01 à V07) ou 'aucun' :").upper().strip()
+    if guess_coupable == "AUCUN":
+        guess_coupable = None
+        guess_complice = None
+    else:
+        codes_employes = []
+        for element in EMPLOYES:
+            print(f"{element[0]} : {element[1]}")
+            codes_employes.append(element[0])
+        print("Pensez-vous que le coupable ait bénéficié de la complicité d'un employé ?")
+        guess_complice = input("Saisissez son code (E01 à E05) ou 'aucun' :").upper().strip()
+        while guess_complice not in codes_employes and guess_complice != "AUCUN":
+            print("Saisissez un nom valide")
+            guess_complice = input("Saisissez son code (E01 à E05) ou 'aucun' :").upper().strip()
+        if guess_complice == "AUCUN":
+            guess_complice = None
 
+    _conclure(detective, contexte, verite, guess_coupable, guess_complice)
+def _conclure(detective, contexte, verite, code_accuse, code_complice):
