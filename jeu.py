@@ -313,7 +313,7 @@ def _chapitre6(detective, contexte, verite):
     print("Le procureur attend votre décision. Qui est le coupable ?")
     guess_coupable = input("Saisissez le code du visiteur (V01 à V07) ou 'aucun' :").upper().strip()
     while guess_coupable not in codes_visiteurs and guess_coupable != "AUCUN":
-        print("Saisissez un nom valide")
+        print("Saisissez un code valide")
         guess_coupable = input("Saisissez le code du visiteur (V01 à V07) ou 'aucun' :").upper().strip()
     if guess_coupable == "AUCUN":
         guess_coupable = None
@@ -326,7 +326,7 @@ def _chapitre6(detective, contexte, verite):
         print("Pensez-vous que le coupable ait bénéficié de la complicité d'un employé ?")
         guess_complice = input("Saisissez son code (E01 à E05) ou 'aucun' :").upper().strip()
         while guess_complice not in codes_employes and guess_complice != "AUCUN":
-            print("Saisissez un nom valide")
+            print("Saisissez un code valide")
             guess_complice = input("Saisissez son code (E01 à E05) ou 'aucun' :").upper().strip()
         if guess_complice == "AUCUN":
             guess_complice = None
