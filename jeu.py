@@ -17,7 +17,7 @@ from indices import analyser
 from mini_jeux import incoherence
 from indices import afficher_scores
 from mini_jeux import horaires
-
+from sauvegarde import effacer
 
 from utils import remplacer_rapport
 
@@ -197,14 +197,22 @@ def debuter_enquete(detective):
         verite = _generer_partie()
         contexte = {"interroges": []}
 
-    while detective["chapitre"] <= 3:
+    while detective["chapitre"] <= 5:
         if detective["chapitre"] == 1:
             _chapitre1(detective, contexte, verite)
         elif detective["chapitre"] == 2:
             _chapitre2(detective, contexte, verite)
         elif detective["chapitre"] == 3:
             _chapitre3(detective, contexte, verite)
+        elif detective["chapitre"] == 4:
+            _chapitre4(detective, contexte, verite)
+        elif detective["chapitre"] == 5:
+            _chapitre5(detective, contexte, verite)
         sauvegarder(detective, contexte, verite)
+
+
+    _chapitre6(detective, contexte, verite)
+    effacer()
 
 
 
